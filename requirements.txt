@@ -1,0 +1,6 @@
+scenedetect-headless==0.7
+diffusers>=0.32.0
+transformers>=4.40.0
+accelerate>=0.30.0
+safetensors>=0.4.0
+Pillow>=9.0.0

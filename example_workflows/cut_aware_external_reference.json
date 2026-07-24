@@ -1,0 +1,167 @@
+{
+  "id": "79ad03d5-c4e7-4d1e-a53e-71b2a3cbd808",
+  "revision": 0,
+  "last_node_id": 5,
+  "last_link_id": 9,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "VHS_LoadVideo",
+      "pos": [40, 80],
+      "size": [300, 500],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {"name": "meta_batch", "type": "VHS_BatchManager", "link": null},
+        {"name": "vae", "type": "VAE", "link": null}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1, 2], "slot_index": 0},
+        {"name": "frame_count", "type": "INT", "links": null, "slot_index": 1},
+        {"name": "audio", "type": "AUDIO", "links": [7], "slot_index": 2},
+        {"name": "video_info", "type": "VHS_VIDEOINFO", "links": [3], "slot_index": 3}
+      ],
+      "properties": {"Node name for S&R": "VHS_LoadVideo"},
+      "widgets_values": {
+        "video": "0702.mp4",
+        "force_rate": 0,
+        "force_size": "Disabled",
+        "custom_width": 0,
+        "custom_height": 0,
+        "frame_load_cap": 0,
+        "skip_first_frames": 0,
+        "select_every_nth": 1
+      }
+    },
+    {
+      "id": 2,
+      "type": "SparkVSRCutAwarePlanner",
+      "pos": [420, 80],
+      "size": [330, 350],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {"name": "frames", "type": "IMAGE", "link": 1},
+        {"name": "video_info", "type": "VHS_VIDEOINFO", "link": 3}
+      ],
+      "outputs": [
+        {"name": "reference_frames", "type": "IMAGE", "links": [4], "slot_index": 0},
+        {"name": "cut_plan", "type": "SPARKVSR_CUT_PLAN", "links": [5], "slot_index": 1},
+        {"name": "shot_count", "type": "INT", "links": null, "slot_index": 2},
+        {"name": "plan_json", "type": "STRING", "links": null, "slot_index": 3}
+      ],
+      "properties": {"Node name for S&R": "SparkVSRCutAwarePlanner"},
+      "widgets_values": [0.0, 3.0, 0.6, 2, 15.0, 0.5, 49, 8]
+    },
+    {
+      "id": 3,
+      "type": "ImageScaleBy",
+      "pos": [820, 80],
+      "size": [300, 90],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        {"name": "image", "type": "IMAGE", "link": 4}
+      ],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [6], "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "ImageScaleBy", "cnr_id": "comfy-core"},
+      "widgets_values": ["bicubic", 4.0]
+    },
+    {
+      "id": 4,
+      "type": "SparkVSRCutAwareRunner",
+      "pos": [1180, 80],
+      "size": [390, 740],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {"name": "frames", "type": "IMAGE", "link": 2},
+        {"name": "enhanced_reference_frames", "type": "IMAGE", "link": 6},
+        {"name": "cut_plan", "type": "SPARKVSR_CUT_PLAN", "link": 5}
+      ],
+      "outputs": [
+        {"name": "frames", "type": "IMAGE", "links": [8], "slot_index": 0},
+        {"name": "fps", "type": "FLOAT", "links": [9], "slot_index": 1},
+        {"name": "run_report", "type": "STRING", "links": null, "slot_index": 2}
+      ],
+      "properties": {"Node name for S&R": "SparkVSRCutAwareRunner"},
+      "widgets_values": [
+        "JiongzeYu/SparkVSR",
+        "bfloat16",
+        "cuda:0",
+        false,
+        false,
+        true,
+        4,
+        0,
+        0,
+        "bilinear",
+        1.0,
+        0,
+        0,
+        32,
+        32,
+        42,
+        399,
+        0,
+        "",
+        0.0,
+        ""
+      ]
+    },
+    {
+      "id": 5,
+      "type": "VHS_VideoCombine",
+      "pos": [1650, 80],
+      "size": [330, 500],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 8},
+        {"name": "audio", "type": "AUDIO", "link": 7},
+        {"name": "meta_batch", "type": "VHS_BatchManager", "link": null},
+        {"name": "vae", "type": "VAE", "link": null},
+        {"name": "frame_rate", "type": "FLOAT", "link": 9, "widget": {"name": "frame_rate"}},
+        {"name": "loop_count", "type": "INT", "link": null, "widget": {"name": "loop_count"}},
+        {"name": "filename_prefix", "type": "STRING", "link": null, "widget": {"name": "filename_prefix"}},
+        {"name": "format", "type": "COMBO", "link": null, "widget": {"name": "format"}},
+        {"name": "pingpong", "type": "BOOLEAN", "link": null, "widget": {"name": "pingpong"}},
+        {"name": "save_output", "type": "BOOLEAN", "link": null, "widget": {"name": "save_output"}}
+      ],
+      "outputs": [
+        {"name": "Filenames", "type": "VHS_FILENAMES", "links": null, "slot_index": 0}
+      ],
+      "properties": {"Node name for S&R": "VHS_VideoCombine"},
+      "widgets_values": {
+        "frame_rate": 24,
+        "loop_count": 0,
+        "filename_prefix": "SparkVSR_CutAware",
+        "format": "video/h264-mp4",
+        "pingpong": false,
+        "save_output": true
+      }
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "IMAGE"],
+    [2, 1, 0, 4, 0, "IMAGE"],
+    [3, 1, 3, 2, 1, "VHS_VIDEOINFO"],
+    [4, 2, 0, 3, 0, "IMAGE"],
+    [5, 2, 1, 4, 2, "SPARKVSR_CUT_PLAN"],
+    [6, 3, 0, 4, 1, "IMAGE"],
+    [7, 1, 2, 5, 1, "AUDIO"],
+    [8, 4, 0, 5, 0, "IMAGE"],
+    [9, 4, 1, 5, 4, "FLOAT"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {"ds": {"scale": 0.78, "offset": [40, 60]}},
+  "version": 0.4
+}

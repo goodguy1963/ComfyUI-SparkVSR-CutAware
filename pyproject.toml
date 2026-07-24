@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comfyui-sparkvsr-cut-aware"
+version = "0.1.0"
+description = "Standalone cut-aware SparkVSR reference planning and per-shot inference nodes for ComfyUI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = [
+  "scenedetect-headless==0.7",
+  "diffusers>=0.32.0",
+  "transformers>=4.40.0",
+  "accelerate>=0.30.0",
+  "safetensors>=0.4.0",
+  "Pillow>=9.0.0",
+]
+
+[project.urls]
+Repository = "https://github.com/goodguy1963/ComfyUI-SparkVSR-CutAware"
+Upstream = "https://github.com/taco-group/SparkVSR"
+
+[tool.comfy]
+PublisherId = "goodguy1963"
+DisplayName = "SparkVSR Cut-Aware"
+Category = "video"
+
+[tool.setuptools]
+py-modules = ["nodes"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["core*"]

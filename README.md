@@ -9,6 +9,8 @@ Two standalone ComfyUI nodes that detect scene cuts, extract sparse reference
 frames, and run SparkVSR independently for every shot. No official
 `ComfyUI-Spark` installation is required.
 
+![SparkVSR Cut-Aware ComfyUI workflow](docs/images/sparkvsr-cut-aware-workflow.jpg)
+
 ## Installation
 
 Clone the repository into `ComfyUI/custom_nodes`:
